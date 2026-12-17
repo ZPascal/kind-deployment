@@ -1,4 +1,5 @@
 global:
+  hub: ghcr.io/cloudfoundry/mirror/istio
   defaultPodDisruptionBudget:
     enabled: false
 pilot:

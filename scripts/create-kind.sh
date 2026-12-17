@@ -72,7 +72,11 @@ if [ "${CNI}" = "calico" ]; then
   kind_config="$kind_config.tmp"
 fi
 
-kind create cluster --name "cfk8s" --config=$kind_config
+# Node image comes from our GHCR mirror (see scripts/mirror-images.sh) to avoid Docker Hub rate limits.
+# Keep the tag in sync with the default node image of KIND_VERSION in scripts/tools.sh.
+KIND_NODE_IMAGE="${KIND_NODE_IMAGE:-${MIRROR_REGISTRY:-ghcr.io/cloudfoundry/mirror}/kindest/node:v1.37.0}"
+
+kind create cluster --name "cfk8s" --image "$KIND_NODE_IMAGE" --config=$kind_config
 
 # masked sysfs blocks user namespaces, remove when https://github.com/kubernetes-sigs/kind/issues/3436 is fixed.
 for node in $(kind get nodes --name cfk8s); do

@@ -7,6 +7,14 @@ config:
       merge:
         timeout: 5
       secretName: all-in-one-tls
+container:
+  image:
+    registry: ghcr.io
+    repository: cloudfoundry/mirror/nats
+reloader:
+  image:
+    registry: ghcr.io
+    repository: cloudfoundry/mirror/natsio/nats-server-config-reloader
 natsBox:
   enabled: false
 tlsCA:

@@ -181,7 +181,8 @@ releases:
         auth:
           rootPassword: {{ .Values.secrets.blobstorePassword }}
         image:
-          repository: bitnamilegacy/minio
+          registry: ghcr.io
+          repository: cloudfoundry/mirror/bitnamilegacy/minio
         global:
           security:
             allowInsecureImages: true

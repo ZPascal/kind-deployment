@@ -2,7 +2,8 @@ global:
   security:
     allowInsecureImages: true
 image:
-  repository: bitnamilegacy/postgresql
+  registry: ghcr.io
+  repository: cloudfoundry/mirror/bitnamilegacy/postgresql
 primary:
   initdb:
     scripts:
@@ -24,4 +25,5 @@ tls:
 volumePermissions:
   enabled: true
   image:
-    repository: bitnamilegacy/os-shell
+    registry: ghcr.io
+    repository: cloudfoundry/mirror/bitnamilegacy/os-shell
